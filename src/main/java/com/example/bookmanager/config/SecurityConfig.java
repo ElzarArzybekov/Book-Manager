@@ -69,9 +69,9 @@ public class SecurityConfig {
     public HttpFirewall allowEncodedPercentHttpFirewall() {
         StrictHttpFirewall firewall = new StrictHttpFirewall();
         firewall.setAllowUrlEncodedPercent(true);
-        firewall.setAllowUrlEncodedSlash(true);        // <- добавлено
-        firewall.setAllowUrlEncodedDoubleSlash(true);  // <- добавлено
-        firewall.setAllowSemicolon(true);              // <- добавлено
+        firewall.setAllowUrlEncodedSlash(true);
+        firewall.setAllowUrlEncodedDoubleSlash(true);
+        firewall.setAllowSemicolon(true);
         return firewall;
     }
 

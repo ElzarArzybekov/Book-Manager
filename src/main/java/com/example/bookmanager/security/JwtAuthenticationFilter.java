@@ -34,7 +34,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
         String path = request.getServletPath();
 
-        // Пропуск фильтра для URL без авторизации
         if (path.startsWith("/api/auth/")) {
             chain.doFilter(request, response);
             return;

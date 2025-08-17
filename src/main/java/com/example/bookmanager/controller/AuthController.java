@@ -48,7 +48,7 @@ public class AuthController {
 
         User user = new User();
         user.setUsername(request.getUsername());
-        user.setPassword(passwordEncoder.encode(request.getPassword())); // ✅ вот так правильно
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         userRepository.save(user);
         return ResponseEntity.ok("User registered successfully!");
@@ -62,7 +62,6 @@ public class AuthController {
                     new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
             );
         } catch (AuthenticationException e) {
-            // Важно именно return, чтобы прервать выполнение и вернуть 401
             return ResponseEntity.status(401).body(new LoginResponse(null, "Invalid credentials"));
         }
         String token = jwtUtil.generateToken(request.getUsername());
